@@ -10,9 +10,10 @@ import javax.inject.Inject
  * published AAR rather than built here, so no NDK or CMake is needed.
  */
 plugins {
-    id("mihon.library")
-    id("mihon.library.compose")
-    id("org.jetbrains.kotlin.android")
+    alias(mihonx.plugins.android.library)
+    alias(mihonx.plugins.compose)
+
+    alias(mihonx.plugins.spotless)
 }
 
 android {
@@ -32,10 +33,10 @@ dependencies {
     upstreamAar(variantOf(libs.mpreg.webgpuviewer) { artifactType("aar") })
 
     api(libs.androidx.webgpu)
-    implementation(androidx.annotation)
-    implementation(androidx.corektx)
-    implementation(compose.foundation)
-    implementation(kotlinx.coroutines.core)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.kotlinx.coroutines.core)
 }
 
 /** Unpacks the release's prebuilt libresize.so, one per ABI, as a jniLibs directory. */

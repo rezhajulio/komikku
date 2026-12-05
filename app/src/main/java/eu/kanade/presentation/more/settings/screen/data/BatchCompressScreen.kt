@@ -99,20 +99,20 @@ class BatchCompressScreen : Screen() {
         val selectedChapterUris by DownloadOptimizerState.selectedChapterUris.collectAsStateWithLifecycle()
 
         var format by remember {
-            mutableStateOf(DownloadOptimizerState.format.value.ifEmpty { downloadPreferences.downloadCompressionFormat().get() })
+            mutableStateOf(DownloadOptimizerState.format.value.ifEmpty { downloadPreferences.downloadCompressionFormat.get() })
         }
         var quality by remember {
             mutableStateOf(
                 if (DownloadOptimizerState.quality.value > 0) {
                     DownloadOptimizerState.quality.value
                 } else {
-                    downloadPreferences.downloadCompressionQuality().get()
+                    downloadPreferences.downloadCompressionQuality.get()
                 },
             )
         }
         var autoGrayscale by remember {
             mutableStateOf(
-                DownloadOptimizerState.autoGrayscale.value ?: downloadPreferences.autoGrayscaleBWManga().get(),
+                DownloadOptimizerState.autoGrayscale.value ?: downloadPreferences.autoGrayscaleBWManga.get(),
             )
         }
         var onlyWhileCharging by remember {
@@ -222,9 +222,9 @@ class BatchCompressScreen : Screen() {
                                 onFormatChange = { format = it },
                                 onQualityChange = { quality = it },
                                 onRestoreDefaults = {
-                                    format = downloadPreferences.downloadCompressionFormat().get()
-                                    quality = downloadPreferences.downloadCompressionQuality().get()
-                                    autoGrayscale = downloadPreferences.autoGrayscaleBWManga().get()
+                                    format = downloadPreferences.downloadCompressionFormat.get()
+                                    quality = downloadPreferences.downloadCompressionQuality.get()
+                                    autoGrayscale = downloadPreferences.autoGrayscaleBWManga.get()
                                     onlyWhileCharging = false
                                     DownloadOptimizerState.selectedChapterUris.value = allChapters.map { it.uriString }.toSet()
                                 },

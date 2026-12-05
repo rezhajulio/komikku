@@ -210,7 +210,7 @@ class Downloader(
         downloaderJob = scope.launch {
             val activeDownloadsFlow = combine(
                 queueState,
-                downloadPreferences.parallelSourceLimit().changes(),
+                downloadPreferences.parallelSourceLimit.changes(),
             ) { a, b -> a to b }.transformLatest { (queue, parallelCount) ->
                 while (true) {
                     val activeDownloads = queue.asSequence()
@@ -389,7 +389,7 @@ class Downloader(
                 reIndexedPages
             }
 
-            val dataSaver = if (sourcePreferences.dataSaverDownloader().get()) {
+            val dataSaver = if (sourcePreferences.dataSaverDownloader.get()) {
                 DataSaver(download.source, sourcePreferences)
             } else {
                 DataSaver.NoOp
@@ -403,7 +403,7 @@ class Downloader(
             download.status = Download.State.DOWNLOADING
 
             // Start downloading images, consider we can have downloaded images already
-            pageList.asFlow().flatMapMerge(concurrency = downloadPreferences.parallelPageLimit().get()) { page ->
+            pageList.asFlow().flatMapMerge(concurrency = downloadPreferences.parallelPageLimit.get()) { page ->
                 flow {
                     // Fetch image URL if necessary
                     if (page.imageUrl.isNullOrEmpty()) {
@@ -440,13 +440,13 @@ class Downloader(
             )
 
             // KMK -->
-            if (downloadPreferences.compressDownloadedChapters().get() && !download.hasCompressionError) {
+            if (downloadPreferences.compressDownloadedChapters.get() && !download.hasCompressionError) {
                 tmpDir.createFile(DownloadOptimizerJob.OPTIMIZED_MARKER)
             }
             // KMK <--
 
             // Only rename the directory if it's downloaded
-            if (downloadPreferences.saveChaptersAsCBZ().get()) {
+            if (downloadPreferences.saveChaptersAsCBZ.get()) {
                 archiveChapter(mangaDir, chapterDirname, tmpDir)
             } else {
                 tmpDir.renameTo(chapterDirname)
@@ -608,7 +608,7 @@ class Downloader(
     }
 
     private fun splitTallImageIfNeeded(page: Page, tmpDir: UniFile) {
-        if (!downloadPreferences.splitTallImages().get()) return
+        if (!downloadPreferences.splitTallImages.get()) return
 
         try {
             val filenamePrefix = "%03d".format(Locale.ENGLISH, page.number)
@@ -619,17 +619,17 @@ class Downloader(
             if (imageFile.name.orEmpty().startsWith("${filenamePrefix}__")) return
 
             // KMK -->
-            val shouldCompress = downloadPreferences.compressDownloadedChapters().get()
+            val shouldCompress = downloadPreferences.compressDownloadedChapters.get()
             val (compressFormat, targetExtension) = if (shouldCompress) {
                 ImageCompressor.getTargetCompressFormat(
-                    downloadPreferences.downloadCompressionFormat().get(),
-                    downloadPreferences.downloadCompressionQuality().get(),
+                    downloadPreferences.downloadCompressionFormat.get(),
+                    downloadPreferences.downloadCompressionQuality.get(),
                 )
             } else {
                 Pair(Bitmap.CompressFormat.JPEG, "jpg")
             }
-            val quality = if (shouldCompress) downloadPreferences.downloadCompressionQuality().get() else 100
-            val autoGrayscale = if (shouldCompress) downloadPreferences.autoGrayscaleBWManga().get() else false
+            val quality = if (shouldCompress) downloadPreferences.downloadCompressionQuality.get() else 100
+            val autoGrayscale = if (shouldCompress) downloadPreferences.autoGrayscaleBWManga.get() else false
 
             ImageUtil.splitTallImage(
                 tmpDir,
@@ -648,7 +648,7 @@ class Downloader(
 
     // KMK -->
     private fun compressImageIfNeeded(filenamePrefix: String, tmpDir: UniFile): Boolean {
-        if (!downloadPreferences.compressDownloadedChapters().get()) return true
+        if (!downloadPreferences.compressDownloadedChapters.get()) return true
 
         return try {
             val files = tmpDir.listFiles()?.filter {
@@ -656,9 +656,9 @@ class Downloader(
                 name.startsWith(filenamePrefix) && !name.endsWith(".tmp") && !name.endsWith(".tmp_comp")
             }.orEmpty()
 
-            val format = downloadPreferences.downloadCompressionFormat().get()
-            val quality = downloadPreferences.downloadCompressionQuality().get()
-            val autoGrayscale = downloadPreferences.autoGrayscaleBWManga().get()
+            val format = downloadPreferences.downloadCompressionFormat.get()
+            val quality = downloadPreferences.downloadCompressionQuality.get()
+            val autoGrayscale = downloadPreferences.autoGrayscaleBWManga.get()
 
             var allSucceeded = true
             files.forEach { file ->

@@ -24,7 +24,7 @@ class WebGpuConfig(
     readerPreferences: ReaderPreferences,
 ) : ViewerConfig(readerPreferences, scope) {
 
-    var theme = readerPreferences.readerTheme().get()
+    var theme = readerPreferences.readerTheme.get()
         private set
 
     var automaticBackground = false

@@ -18,6 +18,23 @@ Komikku is an Android manga reader (min SDK 26, target SDK 36, JVM 17 / Kotlin) 
 
 Before `git push`, confirm the current branch is not `master` or `main` (`git branch --show-current`).
 
+To open a pull request and handle its reviews and CI, use the `pull-request` skill (`.claude/skills/pull-request/SKILL.md`).
+
+### Fork markers
+
+Every Komikku addition or modification to existing code **must** be wrapped:
+
+```kotlin
+// KMK -->
+// your code here
+// KMK <--
+```
+
+- Use `// KMK` for all new code. Never add new `// SY` or `// EXH` blocks.
+- Keep upstream `// SY` / `// EXH` blocks intact; when changing code inside one, wrap your change in a nested `// KMK` block.
+- Markers apply to `.sq` queries and mappers too.
+
+
 ### Internationalization (strings)
 
 | String kind | Module | Resource class | Base folder only |
@@ -45,8 +62,24 @@ Before `git push`, confirm the current branch is not `master` or `main` (`git br
 ./gradlew assembleDebug    # or :app:compileDebugKotlin for a faster compile-only check
 ```
 
-- **Do not** skip `spotlessCheck` when verifying changes.
-- If `spotlessCheck` fails, run `spotlessApply` and re-run `spotlessCheck`.
+- **Do not** skip `spotlessCheck`. If it fails, run `spotlessApply` and re-run `spotlessCheck`.
+- Use `compileDebugKotlin` instead of `assembleDebug` only if the user asked for a quick compile check — Spotless still applies.
+- Spotless + ktlint config: `gradle/build-logic/src/main/kotlin/PluginSpotless.kt`, applied by each module's `alias(mihonx.plugins.spotless)` (trim trailing whitespace, end with newline; translations included, so a locale file Weblate writes without a final newline fails `spotlessCheck` until one is added). The build logic's own files follow `gradle/build-logic/build.gradle.kts`.
+
+---
+
+## Tech stack
+
+- **UI:** Jetpack Compose + Material 3, [Voyager](https://voyager.adriel.cafe/) navigation, Coil 3 for images
+- **DI:** Injekt (`uy.kohesive.injekt`)
+- **Database:** SQLDelight, SQLCipher encryption
+- **Network:** OkHttp 5 with DNS-over-HTTPS
+- **Serialization:** Kotlinx Serialization (JSON/Protobuf)
+- **JS engine:** QuickJS (used by sources)
+- **Concurrency:** Kotlin coroutines + Flow for new code; RxJava 1 remains in `source-api` for extension compatibility
+- **Toolchain:** JDK 21 to build (matches `.github/.java-version`), bytecode targets Java 17, Gradle 9.3+, compileSdk 36
+
+Version catalogs in `gradle/`: `libs.versions.toml` (accessor `libs`), `sy.versions.toml` (accessor `sylibs`) and `mihon.versions.toml` (accessor `mihonx`: SDK, NDK and Java versions and the convention plugins).
 - On Cloud VM, export `ANDROID_HOME` and `JAVA_HOME` first (see [Cursor Cloud](#cursor-cloud-specific-instructions)).
 
 ---
@@ -69,11 +102,13 @@ Before `git push`, confirm the current branch is not `master` or `main` (`git br
 | `i18n-sy/` | TachiyomiSY strings → `SYMR` |
 | `flagkit/` | Country-flag drawables |
 | `telemetry/` | Firebase/Crashlytics (noop unless `-Pinclude-telemetry`) |
-| `macrobenchmark/` | Macrobenchmark tests |
+| `macrobenchmark/` | Macrobenchmark tests (CI-only) |
+| `gradle/build-logic/` | Convention plugins (`mihonx.plugins.*`, declared in `gradle/mihon.versions.toml`) and build logic, an included build |
+
 
 Dependency flow: `app` → `domain` → `source-api`; `data` implements `domain` repos.
 
-Version catalogs: `gradle/libs.versions.toml`, `kotlinx.versions.toml`, `androidx.versions.toml`, `compose.versions.toml`, `sy.versions.toml`.
+Version catalogs: `gradle/libs.versions.toml` (accessor `libs`), `gradle/mihon.versions.toml` (accessor `mihonx`), `gradle/sy.versions.toml` (accessor `sylibs`).
 
 ---
 
@@ -134,7 +169,7 @@ Run before pushing a branch — catches breakage that previously only surfaced m
 
 Build types: `debug` (`.dev`), `release`, `releaseTest` (`.rt`), `foss` (`.foss`), `preview` (`.beta`, CI default), `benchmark`.
 
-Gradle `-P` flags (`buildSrc/.../BuildConfig.kt`):
+Gradle `-P` flags (`gradle/build-logic/src/main/kotlin/mihon/gradle/BuildConfig.kt`):
 
 | Flag | Effect |
 |------|--------|
@@ -182,7 +217,7 @@ Package roots: `eu.kanade.tachiyomi.*` (legacy UI), `tachiyomi.*` (domain/data),
 ## Conventions
 
 - **Logging** – Prefer `xLogE()` / `xLog()` helpers from `exh.log` for Komikku code, Mihon uses `logcat { }` from `tachiyomi.core.common.util.system`. Avoid raw `android.util.Log`.
-- **Formatting** – Spotless + ktlint (`buildSrc/.../mihon.code.lint.gradle.kts`). Agents **must** run `spotlessApply` and `spotlessCheck` (see [Mandatory rules](#mandatory-rules-for-ai-agents)).
+- **Formatting** – Spotless + ktlint (`gradle/build-logic/src/main/kotlin/PluginSpotless.kt`). Agents **must** run `spotlessApply` and `spotlessCheck` (see [Mandatory rules](#mandatory-rules-for-ai-agents)).
 - **Fork edits** – New Komikku features inside `// KMK` islands; keep `// SY` / `// EXH` blocks intact when merging upstream.
 
 ---
@@ -193,7 +228,8 @@ Package roots: `eu.kanade.tachiyomi.*` (legacy UI), `tachiyomi.*` (domain/data),
 - `MainActivity.kt` – Voyager host
 - `app/src/main/java/eu/kanade/tachiyomi/di/AppModule.kt` – core DI
 - `app/src/main/java/eu/kanade/domain/DomainModule.kt` – domain interactors
-- `buildSrc/.../BuildConfig.kt`, `AndroidConfig.kt` – flags, SDK versions
+- `gradle/build-logic/src/main/kotlin/mihon/gradle/BuildConfig.kt` – flags; `gradle/mihon.versions.toml` – SDK, NDK and Java versions
+
 - `app/build.gradle.kts`, `settings.gradle.kts`
 
 ---
@@ -206,11 +242,24 @@ Package roots: `eu.kanade.tachiyomi.*` (legacy UI), `tachiyomi.*` (domain/data),
 - `?` rows are reviewed with the `cherrypick-log` skill.
 - `X` means "won't pick". The maintainer sets it by hand, and the skill sets it for version-bump-only commits.
 - Commits that cancel each other out (revert chains the fork has none of) are flagged `?` by the script with a `Cancels out (script):` note, for review.
-- A `cherry picked from commit` marker only counts as `O` when the citing commits carry all of the upstream commit's files that apply here (mihon's `CHANGELOG.md` and SQLDelight migrations are ignored); otherwise the row is a partial pick (`?`). A hand-set `?` with a `Partial <date>:` / `Folded <date>:` note is kept on reruns.
+- A `cherry picked from commit` marker only counts as `O` when the citing commits carry all of the upstream commit's files that apply here (mihon's `CHANGELOG.md` and SQLDelight migrations are ignored); otherwise the row is a partial pick (`?`). A hand-set `?` with a `Partial <date>:` / `Folded <date>:` note is always kept on reruns, so mark it `O` by hand once the rest is picked.
 - Pre-2024 rows at the end come from a one-off pass and may be deleted by hand.
 - Never hand-edit columns other than Status and Notes; use the script's `mark` command.
 
 Rules, commands and the porting guide: `.claude/skills/cherrypick-log/README.md`.
+
+To pick an upstream commit, use the `cherry-pick` skill (`.claude/skills/cherry-pick/SKILL.md`): it checks prerequisites and what the pick could break in Komikku (extensions, database migrations, backups, preferences), adapts it (KMK markers, migration numbers, strings), marks its row `O` in the same commit and verifies the result. It then reviews each pick with the built-in `code-review` skill (without `--fix`), fixes what is worth fixing without committing, and asks whether to fold the fixes into the pick or commit them separately.
+
+---
+
+## Known issues
+
+`ISSUES.md` (repo root) lists problems in Komikku's code that are known but not fixed yet: where each one is, how to hit it, what a fix looks like, and whether upstream has fixed it.
+
+- Check it before working on an area it names, and fix an entry there when the work allows it.
+- Delete an entry in the same commit that fixes it.
+- When a review or your own work finds a problem you won't fix now, add it to `ISSUES.md` instead of leaving it only in a review, a PR or a commit message.
+- Put a new entry next to the entries it relates to (the same file or class, then the same feature area or upstream commit), not at the end of the file; only an entry related to none goes last.
 
 ---
 
