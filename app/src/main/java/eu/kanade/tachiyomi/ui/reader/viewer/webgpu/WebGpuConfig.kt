@@ -101,7 +101,7 @@ class WebGpuConfig(
     private val continuous = viewer is WebGpuViewerContinuous
 
     init {
-        readerPreferences.readerTheme().register(
+        readerPreferences.readerTheme.register(
             {
                 theme = it
                 automaticBackground = it == 3
@@ -109,27 +109,27 @@ class WebGpuConfig(
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.imageScaleType().register({ imageScaleType = it }, { imagePropertyChangedListener?.invoke() })
+        readerPreferences.imageScaleType.register({ imageScaleType = it }, { imagePropertyChangedListener?.invoke() })
 
-        readerPreferences.zoomStart().register({ zoomTypeFromPreference(it) }, { imagePropertyChangedListener?.invoke() })
+        readerPreferences.zoomStart.register({ zoomTypeFromPreference(it) }, { imagePropertyChangedListener?.invoke() })
 
-        (if (continuous) readerPreferences.cropBordersWebtoon() else readerPreferences.cropBorders())
+        (if (continuous) readerPreferences.cropBordersWebtoon else readerPreferences.cropBorders)
             .register({ imageCropBorders = it }, { imagePropertyChangedListener?.invoke() })
 
-        readerPreferences.navigateToPan().register({ navigateToPan = it })
+        readerPreferences.navigateToPan.register({ navigateToPan = it })
 
-        readerPreferences.landscapeZoom().register({ landscapeZoom = it }, { imagePropertyChangedListener?.invoke() })
+        readerPreferences.landscapeZoom.register({ landscapeZoom = it }, { imagePropertyChangedListener?.invoke() })
 
         val navigationModePref =
-            if (continuous) readerPreferences.navigationModeWebtoon() else readerPreferences.navigationModePager()
+            if (continuous) readerPreferences.navigationModeWebtoon else readerPreferences.navigationModePager
         navigationModePref.register({ navigationMode = it }, { updateNavigation(navigationMode) })
 
-        val navInvertedPref = if (continuous) readerPreferences.webtoonNavInverted() else readerPreferences.pagerNavInverted()
+        val navInvertedPref = if (continuous) readerPreferences.webtoonNavInverted else readerPreferences.pagerNavInverted
         navInvertedPref.register({ tappingInverted = it }, { navigator.invertMode = it })
         navInvertedPref.changes().drop(1).onEach { navigationModeChangedListener?.invoke() }
             .launchIn(scope)
 
-        readerPreferences.dualPageSplitPaged().register(
+        readerPreferences.dualPageSplitPaged.register(
             { dualPageSplit = it },
             {
                 imagePropertyChangedListener?.invoke()
@@ -137,84 +137,84 @@ class WebGpuConfig(
             },
         )
 
-        readerPreferences.dualPageInvertPaged().register(
+        readerPreferences.dualPageInvertPaged.register(
             { dualPageInvert = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.dualPageRotateToFit().register(
+        readerPreferences.dualPageRotateToFit.register(
             { dualPageRotateToFit = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.dualPageRotateToFitInvert().register(
+        readerPreferences.dualPageRotateToFitInvert.register(
             { dualPageRotateToFitInvert = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.transitionAnimation().register(
+        readerPreferences.transitionAnimation.register(
             { transitionAnimation = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.transitionAnimationDual().register(
+        readerPreferences.transitionAnimationDual.register(
             { transitionAnimationDual = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.cutoutMode().register(
+        readerPreferences.cutoutMode.register(
             { cutoutMode = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.cutoutModeDual().register(
+        readerPreferences.cutoutModeDual.register(
             { cutoutModeDual = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.dualPageView().register(
+        readerPreferences.dualPageView.register(
             { dualPageView = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.continuousMinWidth().register(
+        readerPreferences.continuousMinWidth.register(
             { continuousMinWidth = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.webtoonDisableZoomOut().register(
+        readerPreferences.webtoonDisableZoomOut.register(
             { zoomOutDisabled = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.continuousGap().register(
+        readerPreferences.continuousGap.register(
             { continuousGap = it },
             { imagePropertyChangedListener?.invoke() },
         )
 
-        readerPreferences.bubbleZoom().register(
+        readerPreferences.bubbleZoom.register(
             { bubbleZoom = it },
             { bubbleZoomChangedListener?.invoke() },
         )
-        readerPreferences.bubbleZoomGesture().register(
+        readerPreferences.bubbleZoomGesture.register(
             { bubbleZoomGesture = it },
             { bubbleZoomChangedListener?.invoke() },
         )
-        readerPreferences.panelZoom().register(
+        readerPreferences.panelZoom.register(
             { panelZoom = it },
             { bubbleZoomChangedListener?.invoke() },
         )
 
-        (if (continuous) readerPreferences.webtoonDoubleTapZoomEnabled() else readerPreferences.pagedDoubleTapZoomEnabled())
+        (if (continuous) readerPreferences.webtoonDoubleTapZoomEnabled else readerPreferences.pagedDoubleTapZoomEnabled)
             .register({ doubleTapZoom = it }, { doubleTapChangedListener?.invoke() })
-        readerPreferences.doubleTapAnimSpeed().changes().drop(1)
+        readerPreferences.doubleTapAnimSpeed.changes().drop(1)
             .onEach { doubleTapChangedListener?.invoke() }
             .launchIn(scope)
 
-        readerPreferences.pageTurnSound().register({ pageTurnSound = it }, { pageTurnSoundChangedListener?.invoke() })
+        readerPreferences.pageTurnSound.register({ pageTurnSound = it }, { pageTurnSoundChangedListener?.invoke() })
 
         // "Animate page transitions" off turns every transition into a cut - see WebGpuViewer.
-        (if (continuous) readerPreferences.pageTransitionsWebtoon() else readerPreferences.pageTransitionsPager())
+        (if (continuous) readerPreferences.pageTransitionsWebtoon else readerPreferences.pageTransitionsPager)
             .register({ usePageTransitions = it }, { imagePropertyChangedListener?.invoke() })
     }
 

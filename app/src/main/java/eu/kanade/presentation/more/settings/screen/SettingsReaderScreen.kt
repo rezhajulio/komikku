@@ -53,7 +53,7 @@ object SettingsReaderScreen : SearchableSettings {
                 title = stringResource(MR.strings.pref_viewer_type),
             ),
             Preference.PreferenceItem.SwitchPreference(
-                preference = readerPref.askReadingMode(),
+                preference = readerPref.askReadingMode,
                 title = stringResource(KMR.strings.pref_ask_reading_mode),
                 subtitle = stringResource(KMR.strings.pref_ask_reading_mode_summary),
             ),
@@ -108,7 +108,7 @@ object SettingsReaderScreen : SearchableSettings {
             ),
             SY <-- */
             Preference.PreferenceItem.SwitchPreference(
-                preference = readerPref.coverScreenCover(),
+                preference = readerPref.coverScreenCover,
                 title = stringResource(KMR.strings.pref_cover_screen_cover),
                 subtitle = stringResource(KMR.strings.pref_cover_screen_cover_summary),
             ),
@@ -269,8 +269,8 @@ object SettingsReaderScreen : SearchableSettings {
         val landscapeZoom by landscapeZoomPref.collectAsState()
         // KMK <--
         // The WebGPU reader can't split or rotate wide pages, and has scale types of its own.
-        val webGpu by remember { Injekt.get<BasePreferences>() }.highQualityRenderer().collectAsState()
-        val bubbleZoom by readerPreferences.bubbleZoom().collectAsState()
+        val webGpu by remember { Injekt.get<BasePreferences>() }.highQualityRenderer.collectAsState()
+        val bubbleZoom by readerPreferences.bubbleZoom.collectAsState()
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.pager_viewer),
@@ -355,12 +355,12 @@ object SettingsReaderScreen : SearchableSettings {
                     enabled = navMode != 5,
                 ),
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = readerPreferences.bubbleZoom(),
+                    preference = readerPreferences.bubbleZoom,
                     title = stringResource(KMR.strings.pref_bubble_zoom),
                     subtitle = stringResource(KMR.strings.pref_bubble_zoom_summary),
                 ),
                 Preference.PreferenceItem.ListPreference(
-                    preference = readerPreferences.bubbleZoomGesture(),
+                    preference = readerPreferences.bubbleZoomGesture,
                     entries = ReaderPreferences.BubbleZoomGesture.entries
                         .associateWith { stringResource(it.titleRes) }
                         .toImmutableMap(),
@@ -368,17 +368,17 @@ object SettingsReaderScreen : SearchableSettings {
                     enabled = bubbleZoom,
                 ).takeIf { webGpu },
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = readerPreferences.panelZoom(),
+                    preference = readerPreferences.panelZoom,
                     title = stringResource(KMR.strings.pref_panel_zoom),
                     subtitle = stringResource(KMR.strings.pref_panel_zoom_summary),
                 ).takeIf { webGpu },
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = readerPreferences.pageTurnSound(),
+                    preference = readerPreferences.pageTurnSound,
                     title = stringResource(KMR.strings.pref_page_turn_sound),
                     subtitle = stringResource(KMR.strings.pref_page_turn_sound_summary),
                 ).takeIf { webGpu },
                 Preference.PreferenceItem.ListPreference(
-                    preference = readerPreferences.dualPageView(),
+                    preference = readerPreferences.dualPageView,
                     entries = ReaderPreferences.DualPageView.entries
                         .associateWith { stringResource(it.titleRes) }
                         .toImmutableMap(),
@@ -431,7 +431,7 @@ object SettingsReaderScreen : SearchableSettings {
 
         // What the WebGPU reader has no use for: it sets the page width itself, and doesn't hide
         // the menu on scroll or split and rotate wide pages.
-        val webGpu by remember { Injekt.get<BasePreferences>() }.highQualityRenderer().collectAsState()
+        val webGpu by remember { Injekt.get<BasePreferences>() }.highQualityRenderer.collectAsState()
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.webtoon_viewer),

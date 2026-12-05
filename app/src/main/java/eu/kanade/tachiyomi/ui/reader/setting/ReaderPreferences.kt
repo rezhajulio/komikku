@@ -252,34 +252,34 @@ class ReaderPreferences(
     // SY <--
 
     // KMK -->
-    fun transitionAnimation() =
+    val transitionAnimation: Preference<TransitionAnimation> =
         preferenceStore.getEnum("webgpu_transition_animation", TransitionAnimation.FLIP)
 
-    fun transitionAnimationDual() =
+    val transitionAnimationDual: Preference<TransitionAnimation> =
         preferenceStore.getEnum("webgpu_dual_transition_animation", TransitionAnimation.FLIP)
 
-    fun cutoutMode() = preferenceStore.getEnum("webgpu_cutout_mode", CutoutMode.AVOID)
+    val cutoutMode: Preference<CutoutMode> = preferenceStore.getEnum("webgpu_cutout_mode", CutoutMode.AVOID)
 
     /** Double-tap a speech bubble to open it enlarged over the page. */
-    fun bubbleZoom() = preferenceStore.getBoolean("webgpu_bubble_zoom", true)
+    val bubbleZoom: Preference<Boolean> = preferenceStore.getBoolean("webgpu_bubble_zoom", true)
 
     /** Which gesture opens a bubble. */
-    fun bubbleZoomGesture() =
+    val bubbleZoomGesture: Preference<BubbleZoomGesture> =
         preferenceStore.getEnum("webgpu_bubble_zoom_gesture", BubbleZoomGesture.DOUBLE_TAP)
 
     /** The bubble gesture on artwork zooms to the panel under it rather than in by a step. */
-    fun panelZoom() = preferenceStore.getBoolean("webgpu_panel_zoom", false)
+    val panelZoom: Preference<Boolean> = preferenceStore.getBoolean("webgpu_panel_zoom", false)
 
     /** A soft paper flip on every page turn. */
-    fun pageTurnSound() = preferenceStore.getBoolean("webgpu_page_turn_sound", false)
+    val pageTurnSound: Preference<Boolean> = preferenceStore.getBoolean("webgpu_page_turn_sound", false)
 
-    fun cutoutModeDual() = preferenceStore.getEnum("webgpu_dual_cutout_mode", CutoutMode.IGNORE)
+    val cutoutModeDual: Preference<CutoutMode> = preferenceStore.getEnum("webgpu_dual_cutout_mode", CutoutMode.IGNORE)
 
-    fun dualPageView() = preferenceStore.getEnum("pref_dual_page_view", DualPageView.UNFOLDED)
+    val dualPageView: Preference<DualPageView> = preferenceStore.getEnum("pref_dual_page_view", DualPageView.UNFOLDED)
 
-    fun continuousMinWidth() = preferenceStore.getInt("webgpu_continuous_minwidth", 100)
+    val continuousMinWidth: Preference<Int> = preferenceStore.getInt("webgpu_continuous_minwidth", 100)
 
-    fun continuousGap() = preferenceStore.getInt("webgpu_continuous_gap", 10)
+    val continuousGap: Preference<Int> = preferenceStore.getInt("webgpu_continuous_gap", 10)
     // KMK <--
 
     enum class FlashColor {

@@ -477,7 +477,7 @@ object SettingsAdvancedScreen : SearchableSettings {
                 ),
                 // KMK -->
                 Preference.PreferenceItem.SwitchPreference(
-                    preference = basePreferences.highQualityRenderer(),
+                    preference = basePreferences.highQualityRenderer,
                     title = stringResource(KMR.strings.pref_high_quality_renderer),
                 ),
                 // KMK <--

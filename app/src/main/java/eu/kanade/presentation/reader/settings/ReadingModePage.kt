@@ -95,12 +95,12 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
     val isDual = (viewer as? WebGpuViewer)?.isDualPageMode() == true
 
     if (resolved == ReadingMode.LEFT_TO_RIGHT || resolved == ReadingMode.RIGHT_TO_LEFT) {
-        val dualPageView by screenModel.preferences.dualPageView().collectAsState()
+        val dualPageView by screenModel.preferences.dualPageView.collectAsState()
         SettingsChipRow(KMR.strings.pref_dual_page_view) {
             ReaderPreferences.DualPageView.entries.forEach {
                 FilterChip(
                     selected = it == dualPageView,
-                    onClick = { screenModel.preferences.dualPageView().set(it) },
+                    onClick = { screenModel.preferences.dualPageView.set(it) },
                     label = { Text(stringResource(it.titleRes)) },
                 )
             }
@@ -109,59 +109,59 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
 
     if (resolved == ReadingMode.WEBTOON || resolved == ReadingMode.CONTINUOUS_VERTICAL) {
         val numberFormat = remember { NumberFormat.getPercentInstance() }
-        val continuousMinWidth by screenModel.preferences.continuousMinWidth().collectAsState()
+        val continuousMinWidth by screenModel.preferences.continuousMinWidth.collectAsState()
         SliderItem(
             value = continuousMinWidth,
             valueRange = 1..100,
             label = stringResource(KMR.strings.pref_continuous_minwidth),
             valueString = numberFormat.format(continuousMinWidth / 100f),
-            onChange = { screenModel.preferences.continuousMinWidth().set(it) },
+            onChange = { screenModel.preferences.continuousMinWidth.set(it) },
             pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         )
 
         if (resolved == ReadingMode.CONTINUOUS_VERTICAL) {
-            val continuousGap by screenModel.preferences.continuousGap().collectAsState()
+            val continuousGap by screenModel.preferences.continuousGap.collectAsState()
             SliderItem(
                 value = continuousGap,
                 valueRange = 1..100,
                 label = stringResource(KMR.strings.pref_continuous_gap),
                 valueString = numberFormat.format(continuousGap / 100f),
-                onChange = { screenModel.preferences.continuousGap().set(it) },
+                onChange = { screenModel.preferences.continuousGap.set(it) },
                 pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             )
         }
 
         CheckboxItem(
             label = stringResource(MR.strings.pref_webtoon_disable_zoom_out),
-            pref = screenModel.preferences.webtoonDisableZoomOut(),
+            pref = screenModel.preferences.webtoonDisableZoomOut,
         )
         CheckboxItem(
             label = stringResource(MR.strings.pref_double_tap_zoom),
-            pref = screenModel.preferences.webtoonDoubleTapZoomEnabled(),
+            pref = screenModel.preferences.webtoonDoubleTapZoomEnabled,
         )
         CheckboxItem(
             label = stringResource(MR.strings.pref_crop_borders),
-            pref = screenModel.preferences.cropBordersWebtoon(),
+            pref = screenModel.preferences.cropBordersWebtoon,
         )
         return
     }
 
-    val navigationModePager by screenModel.preferences.navigationModePager().collectAsState()
-    val pagerNavInverted by screenModel.preferences.pagerNavInverted().collectAsState()
+    val navigationModePager by screenModel.preferences.navigationModePager.collectAsState()
+    val pagerNavInverted by screenModel.preferences.pagerNavInverted.collectAsState()
     TapZonesItems(
         selected = navigationModePager,
-        onSelect = screenModel.preferences.navigationModePager()::set,
+        onSelect = screenModel.preferences.navigationModePager::set,
         invertMode = pagerNavInverted,
-        onSelectInvertMode = screenModel.preferences.pagerNavInverted()::set,
+        onSelectInvertMode = screenModel.preferences.pagerNavInverted::set,
     )
 
     CheckboxItem(
         label = stringResource(MR.strings.pref_double_tap_zoom),
-        pref = screenModel.preferences.pagedDoubleTapZoomEnabled(),
+        pref = screenModel.preferences.pagedDoubleTapZoomEnabled,
     )
 
     if (isDual) {
-        val transitionAnimation by screenModel.preferences.transitionAnimationDual().collectAsState()
+        val transitionAnimation by screenModel.preferences.transitionAnimationDual.collectAsState()
         SettingsChipRow(KMR.strings.pref_transition_animation_dual) {
             (
                 ReaderPreferences.TransitionAnimation.entries - ReaderPreferences.TransitionAnimation.FLIP_LEFT -
@@ -169,17 +169,17 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
                 ).forEach {
                 FilterChip(
                     selected = it == transitionAnimation,
-                    onClick = { screenModel.preferences.transitionAnimationDual().set(it) },
+                    onClick = { screenModel.preferences.transitionAnimationDual.set(it) },
                     label = { Text(stringResource(it.titleRes)) },
                 )
             }
         }
-        val cutoutMode by screenModel.preferences.cutoutModeDual().collectAsState()
+        val cutoutMode by screenModel.preferences.cutoutModeDual.collectAsState()
         SettingsChipRow(KMR.strings.pref_cutout_mode_dual) {
             ReaderPreferences.CutoutMode.entries.forEach {
                 FilterChip(
                     selected = it == cutoutMode,
-                    onClick = { screenModel.preferences.cutoutModeDual().set(it) },
+                    onClick = { screenModel.preferences.cutoutModeDual.set(it) },
                     label = { Text(stringResource(it.titleRes)) },
                 )
             }
@@ -188,7 +188,7 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
     }
 
     if (resolved != ReadingMode.WEBTOON && resolved != ReadingMode.CONTINUOUS_VERTICAL) {
-        val imageScaleType by screenModel.preferences.imageScaleType().collectAsState()
+        val imageScaleType by screenModel.preferences.imageScaleType.collectAsState()
         SettingsChipRow(MR.strings.pref_image_scale_type) {
             ReaderPreferences.ImageScaleTypeWebGpuViewer.forEach {
                 FilterChip(
@@ -201,7 +201,7 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
             }
         }
 
-        val zoomStart by screenModel.preferences.zoomStart().collectAsState()
+        val zoomStart by screenModel.preferences.zoomStart.collectAsState()
         SettingsChipRow(MR.strings.pref_zoom_start) {
             ReaderPreferences.ZoomStart.mapIndexed { index, it ->
                 FilterChip(
@@ -214,31 +214,31 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
 
         CheckboxItem(
             label = stringResource(MR.strings.pref_crop_borders),
-            pref = screenModel.preferences.cropBorders(),
+            pref = screenModel.preferences.cropBorders,
         )
 
         CheckboxItem(
             label = stringResource(MR.strings.pref_landscape_zoom),
-            pref = screenModel.preferences.landscapeZoom(),
+            pref = screenModel.preferences.landscapeZoom,
         )
 
         CheckboxItem(
             label = stringResource(MR.strings.pref_navigate_pan),
-            pref = screenModel.preferences.navigateToPan(),
+            pref = screenModel.preferences.navigateToPan,
         )
 
-        val bubbleZoom by screenModel.preferences.bubbleZoom().collectAsState()
+        val bubbleZoom by screenModel.preferences.bubbleZoom.collectAsState()
         CheckboxItem(
             label = stringResource(KMR.strings.pref_bubble_zoom),
-            pref = screenModel.preferences.bubbleZoom(),
+            pref = screenModel.preferences.bubbleZoom,
         )
         if (bubbleZoom) {
-            val gesture by screenModel.preferences.bubbleZoomGesture().collectAsState()
+            val gesture by screenModel.preferences.bubbleZoomGesture.collectAsState()
             SettingsChipRow(KMR.strings.pref_bubble_zoom_gesture) {
                 ReaderPreferences.BubbleZoomGesture.entries.forEach {
                     FilterChip(
                         selected = it == gesture,
-                        onClick = { screenModel.preferences.bubbleZoomGesture().set(it) },
+                        onClick = { screenModel.preferences.bubbleZoomGesture.set(it) },
                         label = { Text(stringResource(it.titleRes)) },
                     )
                 }
@@ -246,30 +246,30 @@ private fun ColumnScope.WebGpuViewerSettings(screenModel: ReaderSettingsScreenMo
         }
         CheckboxItem(
             label = stringResource(KMR.strings.pref_panel_zoom),
-            pref = screenModel.preferences.panelZoom(),
+            pref = screenModel.preferences.panelZoom,
         )
         CheckboxItem(
             label = stringResource(KMR.strings.pref_page_turn_sound),
-            pref = screenModel.preferences.pageTurnSound(),
+            pref = screenModel.preferences.pageTurnSound,
         )
 
-        val transitionAnimation by screenModel.preferences.transitionAnimation().collectAsState()
+        val transitionAnimation by screenModel.preferences.transitionAnimation.collectAsState()
         SettingsChipRow(KMR.strings.pref_transition_animation) {
             ReaderPreferences.TransitionAnimation.entries.forEach {
                 FilterChip(
                     selected = it == transitionAnimation,
-                    onClick = { screenModel.preferences.transitionAnimation().set(it) },
+                    onClick = { screenModel.preferences.transitionAnimation.set(it) },
                     label = { Text(stringResource(it.titleRes)) },
                 )
             }
         }
 
-        val cutoutMode by screenModel.preferences.cutoutMode().collectAsState()
+        val cutoutMode by screenModel.preferences.cutoutMode.collectAsState()
         SettingsChipRow(KMR.strings.pref_cutout_mode) {
             ReaderPreferences.CutoutMode.entries.forEach {
                 FilterChip(
                     selected = it == cutoutMode,
-                    onClick = { screenModel.preferences.cutoutMode().set(it) },
+                    onClick = { screenModel.preferences.cutoutMode.set(it) },
                     label = { Text(stringResource(it.titleRes)) },
                 )
             }
