@@ -202,9 +202,9 @@ class DownloadOptimizerJob(
         setForegroundSafely()
 
         val downloadsDir = storageManager.getDownloadsDirectory() ?: return Result.failure()
-        val format = inputData.getString(KEY_FORMAT) ?: downloadPreferences.downloadCompressionFormat().get()
-        val quality = inputData.getInt(KEY_QUALITY, -1).takeIf { it != -1 } ?: downloadPreferences.downloadCompressionQuality().get()
-        val autoGrayscale = if (inputData.keyValueMap.containsKey(KEY_AUTO_GRAYSCALE)) inputData.getBoolean(KEY_AUTO_GRAYSCALE, true) else downloadPreferences.autoGrayscaleBWManga().get()
+        val format = inputData.getString(KEY_FORMAT) ?: downloadPreferences.downloadCompressionFormat.get()
+        val quality = inputData.getInt(KEY_QUALITY, -1).takeIf { it != -1 } ?: downloadPreferences.downloadCompressionQuality.get()
+        val autoGrayscale = if (inputData.keyValueMap.containsKey(KEY_AUTO_GRAYSCALE)) inputData.getBoolean(KEY_AUTO_GRAYSCALE, true) else downloadPreferences.autoGrayscaleBWManga.get()
 
         val selectedUris = getSelectedUris()
         val chapters = if (selectedUris != null) {

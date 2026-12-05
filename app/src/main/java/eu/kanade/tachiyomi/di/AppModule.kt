@@ -74,7 +74,8 @@ class AppModule(val app: Application) : InjektModule {
 
         addSingletonFactory<SqlDriver> {
             // SY -->
-            if (securityPreferences.encryptDatabase().get()) {
+            val encryptDatabase = securityPreferences.encryptDatabase.get()
+            if (encryptDatabase) {
                 System.loadLibrary("sqlcipher")
             }
 
@@ -83,12 +84,12 @@ class AppModule(val app: Application) : InjektModule {
                 schema = Database.Schema,
                 context = app,
                 // SY -->
-                name = if (securityPreferences.encryptDatabase().get()) {
+                name = if (encryptDatabase) {
                     CbzCrypto.DATABASE_NAME
                 } else {
                     LEGACY_DATABASE_NAME
                 },
-                factory = if (securityPreferences.encryptDatabase().get()) {
+                factory = if (encryptDatabase) {
                     SupportOpenHelperFactory(CbzCrypto.getDecryptedPasswordSql(), null, false, 25)
                 } else if (isDebugBuildType && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     // Support database inspector in Android Studio
