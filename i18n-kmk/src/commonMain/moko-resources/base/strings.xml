@@ -220,6 +220,8 @@
     <string name="pref_discord_incognito">Discord Incognito mode</string>
     <string name="pref_discord_incognito_summary">Overridden when Incognito Mode is enabled</string>
     <string name="pref_discord_incognito_categories_details">Entries in included categories will not be displayed in Discord</string>
+    <string name="action_incognito_extension_on">Turn on incognito mode</string>
+    <string name="action_incognito_extension_off">Turn off incognito mode</string>
     <string name="discord_accounts">Discord Accounts</string>
     <string name="delete_confirmation">Are you sure you wish to delete \"%s\"?</string>
     <string name="active_account">Active Account</string>
