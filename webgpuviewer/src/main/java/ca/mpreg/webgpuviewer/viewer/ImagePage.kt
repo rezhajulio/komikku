@@ -1246,7 +1246,7 @@ open class ImagePage {
          */
         private val trims: Boolean
             get() = !hasRenderSide &&
-                    (leftSingle?.image?.trim != null || rightSingle?.image?.trim != null)
+                (leftSingle?.image?.trim != null || rightSingle?.image?.trim != null)
 
         /**
          * How far that side reaches out from the seam once its outer margin is trimmed, in
