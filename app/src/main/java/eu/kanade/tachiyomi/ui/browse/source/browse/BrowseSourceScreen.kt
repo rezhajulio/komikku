@@ -237,6 +237,7 @@ data class BrowseSourceScreen(
                             onWebViewClick = onWebViewClick,
                             onHelpClick = onHelpClick,
                             // KMK -->
+                            incognitoMode = screenModel.incognitoMode.value,
                             onToggleIncognito = screenModel::toggleIncognitoMode,
                             onSettingsClick = {
                                 when {

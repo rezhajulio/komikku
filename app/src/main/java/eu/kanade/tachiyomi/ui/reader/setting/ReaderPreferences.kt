@@ -270,6 +270,12 @@ class ReaderPreferences(
     /** The bubble gesture on artwork zooms to the panel under it rather than in by a step. */
     val panelZoom: Preference<Boolean> = preferenceStore.getBoolean("webgpu_panel_zoom", false)
 
+    /** How large a bubble opens, in percent of the size picked for it. */
+    val bubbleZoomSize: Preference<Int> = preferenceStore.getInt("webgpu_bubble_zoom_size", 100)
+
+    /** A shadow along the seam of a two-page spread, as an open book has. */
+    val gutterShadow: Preference<Boolean> = preferenceStore.getBoolean("webgpu_gutter_shadow", false)
+
     /** A soft paper flip on every page turn. */
     val pageTurnSound: Preference<Boolean> = preferenceStore.getBoolean("webgpu_page_turn_sound", false)
 
@@ -362,6 +368,9 @@ class ReaderPreferences(
 
         /** A long press that finds no bubble opens the page's menu, as it always has. */
         LONG_PRESS(KMR.strings.bubble_zoom_gesture_long_press),
+
+        /** A tap that finds no bubble does what a tap there always did: turns the page, or the menu. */
+        SINGLE_TAP(KMR.strings.bubble_zoom_gesture_single_tap),
     }
     // KMK <--
 

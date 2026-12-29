@@ -220,6 +220,8 @@
     <string name="pref_discord_incognito">Discord Incognito mode</string>
     <string name="pref_discord_incognito_summary">Overridden when Incognito Mode is enabled</string>
     <string name="pref_discord_incognito_categories_details">Entries in included categories will not be displayed in Discord</string>
+    <string name="action_incognito_extension_on">Turn on incognito mode</string>
+    <string name="action_incognito_extension_off">Turn off incognito mode</string>
     <string name="discord_accounts">Discord Accounts</string>
     <string name="delete_confirmation">Are you sure you wish to delete \"%s\"?</string>
     <string name="active_account">Active Account</string>
@@ -264,6 +266,11 @@
     <string name="pref_bubble_zoom_gesture">Bubble zoom gesture</string>
     <string name="bubble_zoom_gesture_double_tap">Double tap</string>
     <string name="bubble_zoom_gesture_long_press">Long press</string>
+    <string name="bubble_zoom_gesture_single_tap">Single tap</string>
+    <string name="pref_bubble_zoom_size">Bubble zoom size</string>
+    <string name="pref_bubble_zoom_size_summary">How large a bubble opens. A bubble never grows past the screen</string>
+    <string name="pref_gutter_shadow">Spine shadow</string>
+    <string name="pref_gutter_shadow_summary">A soft shadow along the seam of a two-page spread, like a book lying open</string>
     <string name="pref_panel_zoom">Zoom to panel</string>
     <string name="pref_panel_zoom_summary">The bubble gesture on artwork zooms to the panel under it. Where no panel is found, it zooms in as usual</string>
     <string name="pref_cover_screen_cover">Cover on the cover screen</string>

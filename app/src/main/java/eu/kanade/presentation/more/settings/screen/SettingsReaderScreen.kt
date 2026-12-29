@@ -271,6 +271,9 @@ object SettingsReaderScreen : SearchableSettings {
         // The WebGPU reader can't split or rotate wide pages, and has scale types of its own.
         val webGpu by remember { Injekt.get<BasePreferences>() }.highQualityRenderer.collectAsState()
         val bubbleZoom by readerPreferences.bubbleZoom.collectAsState()
+        val bubbleZoomSizePref = readerPreferences.bubbleZoomSize
+        val bubbleZoomSize by bubbleZoomSizePref.collectAsState()
+        val numberFormat = remember { NumberFormat.getPercentInstance() }
 
         return Preference.PreferenceGroup(
             title = stringResource(MR.strings.pager_viewer),
@@ -367,6 +370,16 @@ object SettingsReaderScreen : SearchableSettings {
                     title = stringResource(KMR.strings.pref_bubble_zoom_gesture),
                     enabled = bubbleZoom,
                 ).takeIf { webGpu },
+                // In steps of ten percent.
+                Preference.PreferenceItem.SliderPreference(
+                    value = bubbleZoomSize / 10,
+                    valueRange = 5..20,
+                    title = stringResource(KMR.strings.pref_bubble_zoom_size),
+                    subtitle = stringResource(KMR.strings.pref_bubble_zoom_size_summary),
+                    valueString = numberFormat.format(bubbleZoomSize / 100f),
+                    enabled = bubbleZoom,
+                    onValueChanged = { bubbleZoomSizePref.set(it * 10) },
+                ).takeIf { webGpu },
                 Preference.PreferenceItem.SwitchPreference(
                     preference = readerPreferences.panelZoom,
                     title = stringResource(KMR.strings.pref_panel_zoom),
@@ -383,6 +396,11 @@ object SettingsReaderScreen : SearchableSettings {
                         .associateWith { stringResource(it.titleRes) }
                         .toImmutableMap(),
                     title = stringResource(KMR.strings.pref_dual_page_view),
+                ).takeIf { webGpu },
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = readerPreferences.gutterShadow,
+                    title = stringResource(KMR.strings.pref_gutter_shadow),
+                    subtitle = stringResource(KMR.strings.pref_gutter_shadow_summary),
                 ).takeIf { webGpu },
                 Preference.PreferenceItem.SwitchPreference(
                     preference = dualPageSplitPref,

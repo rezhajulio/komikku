@@ -35,6 +35,8 @@ fun BrowseSourceToolbar(
     onWebViewClick: () -> Unit,
     onHelpClick: () -> Unit,
     // KMK -->
+    /** Whether this source is in incognito mode. */
+    incognitoMode: Boolean,
     onToggleIncognito: () -> Unit,
     onSettingsClick: (() -> Unit)?,
     // KMK <--
@@ -80,7 +82,13 @@ fun BrowseSourceToolbar(
                         add(bulkSelectionButton(isRunning, toggleSelectionMode))
                         add(
                             AppBar.OverflowAction(
-                                title = stringResource(MR.strings.pref_incognito_mode),
+                                title = stringResource(
+                                    if (incognitoMode) {
+                                        KMR.strings.action_incognito_extension_off
+                                    } else {
+                                        KMR.strings.action_incognito_extension_on
+                                    },
+                                ),
                                 onClick = onToggleIncognito,
                             ),
                         )
