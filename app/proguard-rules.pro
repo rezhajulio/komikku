@@ -26,6 +26,13 @@
 -keep,allowoptimization class uy.kohesive.injekt.** { public protected *; }
 -keep,allowoptimization class com.squareup.zstd.** { public protected *; }
 
+# KMK -->
+# Extensions call these and the app itself never does, so R8 would drop their members and crash
+# extensions that read an HTTP error's status code or run JavaScript (Foldchiyomi v1.9.1)
+-keep,allowoptimization class eu.kanade.tachiyomi.network.HttpException { public protected *; }
+-keep,allowoptimization class eu.kanade.tachiyomi.network.JavaScriptEngine { public protected *; }
+# KMK <--
+
 # Debug functions
 -keep,allowoptimization class exh.debug.DebugFunctions { public *; }
 
